@@ -1,0 +1,31 @@
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+
+
+router.get("/getusers", (req, res) => {
+    User.find()
+        .then((users) => { //this user name is not used anywhere else..its just a variable name
+            console.log("Fetched users:", users);
+            res.send(users);
+            // res.json(users);
+        })
+        .catch((err) => {
+            console.error("Error fetching users:", err);
+            res.status(500).send("Internal Server Error");
+        });
+});
+router.post("/deleteuser", (req, res) => {
+    const { id } = req.body; //data from axions recieve here.the id from front end resives here
+    // const id = req.body.id; // --- IGNORE ---
+    User.findByIdAndDelete(id) //deleting user from mongodb
+        .then(() => {
+            res.send("User deleted successfully");
+        })
+        .catch((err) => {
+            console.error("Error deleting user:", err);
+        });
+});
+
+
+module.exports = router;

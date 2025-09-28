@@ -1,1 +1,1 @@
-export const apiUrl = 'http://localhost:3000/api'; //backend url
+export const apiUrl = 'http://localhost:3000'; //backend url

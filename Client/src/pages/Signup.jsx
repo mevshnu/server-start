@@ -1,6 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { useState } from 'react';
+import { apiUrl } from '../api';
 
 
 
@@ -15,7 +16,7 @@ const Signup = () => {
     e.preventDefault();
     console.log({ name, email, password, role });
 
-    axios.post('http://localhost:3000/signup', {
+    axios.post(apiUrl +'/auth/signup', {
       name,
       email,
       password,

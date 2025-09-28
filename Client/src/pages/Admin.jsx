@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { apiUrl } from "../api";
 
 const Admin = () => {
     const [users, setUsers] = useState([]); // State to hold user data
     const getUsers = () => {
-        axios.get('http://localhost:3000/getusers') //fetching data from backend
+        axios.get(apiUrl +'/admin/getusers') //fetching data from backend
             .then(response => {
                 console.log('Users fetched successfully:', response.data);
                 setUsers(response.data); // Update state with fetched users
@@ -19,7 +20,7 @@ const Admin = () => {
     }, []);
 
     const handleDeleteUser = (userid) => { //connecting backend and frontend
-        axios.post('http://localhost:3000/deleteuser', { id: userid }) //sending id to backend
+        axios.post(apiUrl +'/admin/deleteuser', { id: userid }) //sending id to backend
             .then(response => {
                 console.log('User deleted successfully:', response.data);
                 alert('User deleted successfully');

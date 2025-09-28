@@ -9,7 +9,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault(); // Prevent the default form submission
     console.log({ email, password });
-    axios.post('http://localhost:3000/login', {// pass date to backend
+    axios.post(apiUrl +'/auth/login', {// pass date to backend
       email,
       password
     })
@@ -20,7 +20,7 @@ const Login = () => {
         const msg = response.data.msg; //data from backend
         const user = response.data.user; //data from backend
         if (user) {
-          console.log("User:", user);
+          console.log("User:", user); // Log user data if available
         }
         alert(msg); //showing message from backend
         if(token) //if the password is correct
