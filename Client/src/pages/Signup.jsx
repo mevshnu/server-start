@@ -11,21 +11,29 @@ const Signup = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('user');
+  const [image, setImage] = useState(null);
   // console.log({ name, email, password,role });   
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log({ name, email, password, role });
 
-    axios.post(apiUrl +'/auth/signup', {
-      name,
-      email,
-      password,
-      role
-    })
-      .then(response => {
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('password', password);
+    formData.append('role', role);
+
+    if(image){
+      formData.append('image', image); // Append the image file if it exists
+    }
+    axios.post(apiUrl +'/auth/signup',formData, {
+      headers:{"Content-Type": "multipart/form-data"}, // changed to headers   ,passing data to backend
+      
+    }) //going to backend and coming back here
+      .then(response => { //resopone contain many data,inside that data there is data
         console.log('Signup successful:', response.data);
         // Handle successful signup (e.g., redirect to login page or show a success message)
-        alert("Signup successful");
+        alert("Signup successful",response.data);
         window.location.href = '/login'; // Redirect to login page after successful signup
       })
       .catch(error => {
@@ -46,6 +54,15 @@ const Signup = () => {
             id="name"
             placeholder="Enter your full name"
             onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div>
+         <input
+            type="file"
+            className="form-control mb-3"
+            name="image"
+            accept="image/*"
+            onChange={(e) => setImage(e.target.files[0])}
           />
         </div>
         <div className="mb-3">

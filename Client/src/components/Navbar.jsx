@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem('token'); //getting token from local storage
   const user = JSON.parse(localStorage.getItem('user'));
 
   const handleLogout = () => {
@@ -31,8 +31,9 @@ const Navbar = () => {
             <li className="nav-item">
               <Link className="nav-link" to="/">Home</Link>
             </li>
+
             {
-              token && (
+              token && ( //no else part,thats why && if token is there then only do below operations
                 <>
                   {
                     user && user.role === 'admin' && token && //if user is there and role is admin and token is there

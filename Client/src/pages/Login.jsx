@@ -12,8 +12,8 @@ const Login = () => {
     axios.post(apiUrl +'/auth/login', {// pass date to backend
       email,
       password
-    })
-      .then(response => {
+    }) //going to backend and coming back here
+      .then(response => { //resopone contain many data,inside that data there is data
         console.log('Login successful:', response.data); // Log the response from the server
         // Handle successful login (e.g., redirect to home page or show a success message)
         const token = response.data.token; //data from backend
@@ -23,11 +23,11 @@ const Login = () => {
           console.log("User:", user); // Log user data if available
         }
         alert(msg); //showing message from backend
-        if(token) //if the password is correct
+        if(token) //if token is there then only do below operations
         {
           console.log("Token:",token);
           localStorage.setItem('token', token); //storing token in local storage as string
-          if(user)
+          if(user) //checking if user is there, do it because it is good practice
           {localStorage.setItem('user', JSON.stringify(user));} //storing user in local storage as object
 
           if(user.role === 'admin') //checking role of user

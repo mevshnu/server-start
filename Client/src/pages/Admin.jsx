@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { apiUrl2 } from "../api";
 import { apiUrl } from "../api";
 
-const Admin = () => {
-    const [users, setUsers] = useState([]); // State to hold user data
+const Admin = () => { //react functional component
+    const [users, setUsers] = useState([]); // store the users data from below get users function,data is form of array.
     const getUsers = () => {
-        axios.get(apiUrl +'/admin/getusers') //fetching data from backend
-            .then(response => {
+        axios.get(apiUrl + '/admin/getusers') //fetching data from backend, going to backend and comeback here
+            .then(response => { //resopone contain many data,inside that data there is data
                 console.log('Users fetched successfully:', response.data);
-                setUsers(response.data); // Update state with fetched users
+                setUsers(response.data); // storing data in users variable, which is in form of array
             })
             .catch(error => {
                 console.error('There was an error fetching users:', error);
@@ -16,12 +17,12 @@ const Admin = () => {
     };
 
     useEffect(() => {
-        getUsers(); // Fetch users when component mounts
+        getUsers(); // updating users data when page loads in real time
     }, []);
 
     const handleDeleteUser = (userid) => { //connecting backend and frontend
-        axios.post(apiUrl +'/admin/deleteuser', { id: userid }) //sending id to backend
-            .then(response => {
+        axios.post(apiUrl + '/admin/deleteuser', { id: userid }) //sending id to backend
+            .then(response => { //resopone contain many data,inside that data there is data
                 console.log('User deleted successfully:', response.data);
                 alert('User deleted successfully');
                 getUsers(); // Refresh the user list after deletion
@@ -30,7 +31,17 @@ const Admin = () => {
                 console.error('There was an error deleting the user:', error);
             });
     };
-
+    const handleVerifyUser = (userid, verification) => { //connecting backend and frontend
+        axios.post(apiUrl + '/admin/verifyuser', { id: userid, verified: verification }) //sending id to backend
+            .then(response => { //resopone contain many data,inside that data there is data
+                console.log('User verified successfully:', response.data);
+                alert('User verified successfully');
+                getUsers(); // Refresh the user list after deletion
+            })
+            .catch(error => {
+                console.error('There was an error verifying the user:', error);
+            });
+    }
     return (
         <div className="container my-5">
             <h1 className="mb-4 text-center">Admin Dashboard</h1>
@@ -43,10 +54,12 @@ const Admin = () => {
                         <table className="table table-bordered table-hover align-middle">
                             <thead className="table-dark">
                                 <tr>
-                                    <th scope="col">#</th>
+                                    <th scope="col">id</th>
                                     <th scope="col">Name</th>
+                                    <th scope="col">image</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Role</th>
+                                    <th scope="col">Verification status</th>
                                     <th scope="col" className="text-center">
                                         Actions
                                     </th>
@@ -61,6 +74,29 @@ const Admin = () => {
                                         <td>
                                             <span className="badge bg-primary">{user.role}</span>
                                         </td>
+                                        <td>
+                                            <img
+                                                src={apiUrl2 + user.profileimg}
+                                                alt={user.name}
+                                                className="img-fluid rounded-circle"
+                                                style={{ width: "50px", height: "50px" }}
+                                            />
+                                        </td>
+                                        <td>
+                                            {user.verified ? (
+                                                <span className="badge bg-success">Verified</span>
+                                            ) : (
+                                                <span className="badge bg-warning text-dark">Unverified</span>
+                                            )}
+                                        </td>
+                                        <td>
+                                            <button className="btn btn-sm btn-secondary"
+                                                onClick={() => handleVerifyUser(user._id, user.verified)}>
+                                                <i className="bi bi-shield-check"></i>{" "}
+                                                {user.verified ? "Unverify" : "Verify"}
+                                            </button>
+                                        </td>
+
                                         <td className="text-center">
                                             <button className="btn btn-sm btn-info me-2">
                                                 <i className="bi bi-pencil-square"></i> Edit
