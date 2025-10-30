@@ -20,8 +20,11 @@ const userSchema = new Schema({
         enum: ['user', 'admin'], // Role can be either 'user' or 'admin'
         default: 'user',
     },
-    profileimg: {
-        type: String,
+    // profileimg: {
+    //     type: String,
+    // },
+     profileimg: {
+        type: [String],
     },
     verified: {
         type: Boolean,

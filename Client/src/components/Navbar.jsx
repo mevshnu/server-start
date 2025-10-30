@@ -48,6 +48,8 @@ const Navbar = () => {
             { // javascript expression
               token ? //if token is there
                 <li className="nav-item">
+                   <Link className="nav-link" to="/profile">profile</Link>
+
                   <Link className="nav-link" onClick={handleLogout}>Logout</Link>
                 </li>
                 : //else

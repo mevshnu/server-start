@@ -12,6 +12,14 @@ const Signup = () => {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('user');
   const [image, setImage] = useState(null);
+  const [images, setImages] = useState([]);
+
+  const handleImageChange = (e) => {
+    setImages(e.target.files);
+  };
+  for (const img of images) {
+    console.log(img); // Log each selected image file
+  }
   // console.log({ name, email, password,role });   
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,17 +31,20 @@ const Signup = () => {
     formData.append('password', password);
     formData.append('role', role);
 
-    if(image){
-      formData.append('image', image); // Append the image file if it exists
+    // if (image) {
+    //   formData.append('image', image); // Append the image file if it exists
+    // }
+    for (const img of images) {
+      formData.append('images', img); // Append each image file // the name in single quats is given to backend in upload.array("images")
     }
-    axios.post(apiUrl +'/auth/signup',formData, {
-      headers:{"Content-Type": "multipart/form-data"}, // changed to headers   ,passing data to backend
-      
+    axios.post(apiUrl + '/auth/signup', formData, {
+      headers: { "Content-Type": "multipart/form-data" }, // changed to headers   ,passing data to backend
+
     }) //going to backend and coming back here
       .then(response => { //resopone contain many data,inside that data there is data
         console.log('Signup successful:', response.data);
         // Handle successful signup (e.g., redirect to login page or show a success message)
-        alert("Signup successful",response.data);
+        alert("Signup successful", response.data);
         window.location.href = '/login'; // Redirect to login page after successful signup
       })
       .catch(error => {
@@ -57,12 +68,15 @@ const Signup = () => {
           />
         </div>
         <div>
-         <input
+          <input
             type="file"
             className="form-control mb-3"
             name="image"
             accept="image/*"
-            onChange={(e) => setImage(e.target.files[0])}
+            multiple //for multiple image upload
+            // onChange={(e) => setImage(e.target.files[0])}
+            onChange={handleImageChange}
+
           />
         </div>
         <div className="mb-3">

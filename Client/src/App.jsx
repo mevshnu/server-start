@@ -7,6 +7,7 @@ import Navbar from './components/Navbar'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Admin from './pages/Admin'
+import Profile from './pages/profile'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -17,7 +18,10 @@ function App() {
         <Route path="/" element={<h1>Home Page</h1>} />
         <Route path="/login" element={<Login />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/profile" element={<Profile />} />
+
         <Route path="/signup" element={<Signup />}
+        
          />
       </Routes>
     </>
