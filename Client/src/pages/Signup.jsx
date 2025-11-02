@@ -105,7 +105,7 @@ const Signup = () => {
           <select className="form-select" aria-label="Default select example"
             onChange={(e) => setRole(e.target.value)}>
             <option value="user">User</option>
-            <option value="admin">Admin</option>
+            <option value="supplier">supplier</option>
           </select>
         </div>
 

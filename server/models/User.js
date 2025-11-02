@@ -17,7 +17,7 @@ const userSchema = new Schema({
     },
     role: {
         type: String,
-        enum: ['user', 'admin'], // Role can be either 'user' or 'admin'
+        enum: ['user', 'admin','supplier'], // Role can be either 'user' or 'admin'
         default: 'user',
     },
     // profileimg: {

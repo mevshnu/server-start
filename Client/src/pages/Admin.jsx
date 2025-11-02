@@ -76,7 +76,7 @@ const Admin = () => { //react functional component
                                         </td>
                                         <td>
                                             <img
-                                                src={apiUrl2 + user.profileimg}
+                                                src={apiUrl2 + user.profileimg[0]}
                                                 alt={user.name}
                                                 className="img-fluid rounded-circle"
                                                 style={{ width: "50px", height: "50px" }}

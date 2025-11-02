@@ -34,6 +34,10 @@ const Login = () => {
           {
             window.location.href = '/admin'; //redirect to admin page
           }
+          else if(user.role === 'supplier')
+          {
+            window.location.href = '/supplier'; //redirect to supplier page
+          }
           else
           {
             window.location.href = '/'; //redirect to home page

@@ -16,7 +16,7 @@ app.use(express.json()); // Middleware to parse JSON request bodies,to import pe
 app.use("/uploads",express.static('uploads')); // Serve static files from the 'uploads' directory
 app.use("/auth", require("./routes/auth")); //importing auth.js file to app.js
 app.use("/admin", require("./routes/admin")); //importing admin.js file to app.js
-
+app.use("/supplier",require("./routes/supplierRoutes")); //importing supplier.js file to app.js
 const createAdmin = () => {
   const email = "admin@gmail.com";
   const password = "admin";

@@ -7,7 +7,7 @@ const cors = require('cors');
 const { signupMiddleware } = require('../middleares/authMiddleware');
 const multer = require('multer');
 const path = require('path');
-
+const uploadFile = require('../middleares/uploadFile');
 const loginMiddleware = (req, res, next) => { //middleware function
     const { email, password } = req.body;
     console.log(email)
